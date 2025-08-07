@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo de Férias Proporcionais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md mx-4">
+        <h1 class="text-2xl font-bold text-center mb-6 text-gray-800">Cálculo de Férias Proporcionais</h1>
+
+        <div class="space-y-4">
+            <div>
+                <label for="salarioMensal" class="block text-sm font-medium text-gray-700">Salário Mensal (R$)</label>
+                <input type="number" id="salarioMensal" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" placeholder="Ex: 1200.00">
+            </div>
+
+            <div>
+                <label for="mesesTrabalhados" class="block text-sm font-medium text-gray-700">Meses Trabalhados</label>
+                <input type="number" id="mesesTrabalhados" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" placeholder="Ex: 6">
+            </div>
+            
+            <button id="calcularBtn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200 ease-in-out transform hover:scale-105">
+                Calcular
+            </button>
+        </div>
+
+        <div id="resultado" class="mt-6 p-4 rounded-md text-center bg-gray-50 text-gray-800 font-semibold hidden">
+            <!-- O resultado será exibido aqui -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const calcularBtn = document.getElementById('calcularBtn');
+            const salarioMensalInput = document.getElementById('salarioMensal');
+            const mesesTrabalhadosInput = document.getElementById('mesesTrabalhados');
+            const resultadoDiv = document.getElementById('resultado');
+
+            // Adiciona o listener de evento para o clique no botão
+            calcularBtn.addEventListener('click', () => {
+                // Limpa o resultado anterior e esconde a div
+                resultadoDiv.textContent = '';
+                resultadoDiv.classList.add('hidden');
+                
+                // Remove classes de cor anteriores
+                resultadoDiv.classList.remove('bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+
+                // Obtém os valores dos campos de input
+                const salarioMensal = parseFloat(salarioMensalInput.value);
+                const mesesTrabalhados = parseInt(mesesTrabalhadosInput.value);
+
+                // Verifica se os valores são números válidos e não negativos
+                if (isNaN(salarioMensal) || isNaN(mesesTrabalhados) || salarioMensal <= 0 || mesesTrabalhados < 0) {
+                    resultadoDiv.textContent = 'Por favor, insira valores válidos e não negativos.';
+                    resultadoDiv.classList.remove('hidden');
+                    resultadoDiv.classList.add('bg-red-100', 'text-red-800');
+                    return;
+                }
+
+                // Lógica para calcular as férias proporcionais
+                const valorFeriasPorMes = salarioMensal / 12;
+                const feriasProporcionais = valorFeriasPorMes * mesesTrabalhados;
+                
+                const mensagem = `Férias proporcionais de R$ ${feriasProporcionais.toFixed(2).replace('.', ',')}.`;
+
+                // Exibe o resultado e aplica o estilo correspondente
+                resultadoDiv.textContent = mensagem;
+                resultadoDiv.classList.remove('hidden');
+                resultadoDiv.classList.add('bg-green-100', 'text-green-800');
+            });
+        });
+    </script>
+</body>
+</html>
